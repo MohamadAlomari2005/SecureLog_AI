@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SecureLog AI — Analyst Review Report</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 24px; color: #1b2430; background: #f7f9fc; }
+    h1, h2 { color: #102a43; }
+    .cards { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 6px; padding: 14px 18px; min-width: 160px; }
+    .card .label { font-size: 12px; color: #486581; text-transform: uppercase; }
+    .card .val { font-size: 22px; font-weight: bold; margin-top: 4px; color: #102a43; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; margin-bottom: 24px; font-size: 13px; }
+    th, td { border: 1px solid #d9e2ec; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #243b53; color: #ffffff; }
+    tr:nth-child(even) { background: #f0f4f8; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #fff3cd; color: #664d03; font-weight: bold; font-size: 12px; }
+    .charts { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .charts img { max-width: 48%; border: 1px solid #d9e2ec; border-radius: 6px; background: #ffffff; }
+    .note { background: #eef2f7; border-left: 4px solid #243b53; padding: 10px 14px; font-size: 13px; margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <h1>SecureLog AI — Sign-In Anomaly Report</h1>
+  <div class="note">
+    All flagged windows are marked as <strong>needs review</strong> for analyst triage. All raw log fields are HTML-escaped automatically.
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="label">Analyzed Windows</div><div class="val">4540</div></div>
+    <div class="card"><div class="label">Alerts (Needs Review)</div><div class="val">170</div></div>
+    <div class="card"><div class="label">Parser Errors</div><div class="val">0</div></div>
+  </div>
+
+  
+  <div class="charts">
+    
+    <img src="failures_timeline.png" alt="Failures Timeline" />
+    
+    
+    <img src="top_accounts_failures.png" alt="Top Accounts by Failures" />
+    
+  </div>
+  
+
+  <h2>Ranked Alerts</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Status</th>
+        <th>Account</th>
+        <th>Window Start (UTC)</th>
+        <th>Score</th>
+        <th>Rule</th>
+        <th>Model</th>
+        <th>Evidence &amp; Baseline Context</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td>1</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user030@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.9518</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: multiple/new countries (DE,SA) with successful sign-in | source IP triggered 30 failures across accounts (&gt;= 15) | IsolationForest score=0.8018 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>2</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user033@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.9518</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: multiple/new countries (BR,DE) with successful sign-in | source IP triggered 33 failures across accounts (&gt;= 15) | IsolationForest score=0.8018 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>3</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user001@example.test</td>
+        <td>2026-11-21 14:10:00+00:00</td>
+        <td>0.8913</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: 16 failures in 10m window (&gt;= 10) | source IP triggered 16 failures across accounts (&gt;= 15) | IsolationForest score=0.7413 (&gt;= 0.6876) | Context: 16 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>4</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user008@example.test</td>
+        <td>2026-11-26 14:10:00+00:00</td>
+        <td>0.8913</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: 16 failures in 10m window (&gt;= 10) | source IP triggered 16 failures across accounts (&gt;= 15) | IsolationForest score=0.7413 (&gt;= 0.6876) | Context: 16 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>5</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user015@example.test</td>
+        <td>2026-11-29 14:10:00+00:00</td>
+        <td>0.8913</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: 16 failures in 10m window (&gt;= 10) | source IP triggered 16 failures across accounts (&gt;= 15) | IsolationForest score=0.7413 (&gt;= 0.6876) | Context: 16 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>6</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user005@example.test</td>
+        <td>2026-11-24 03:20:00+00:00</td>
+        <td>0.8335</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: successful sign-in after &gt;= 5 consecutive failures | IsolationForest score=0.7585 (&gt;= 0.6876) | Context: 8 failures (usual median 0); 1 successes; 1 sources (usual median 1); 1 countries (usual median 1); 9 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>7</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user018@example.test</td>
+        <td>2026-11-27 03:20:00+00:00</td>
+        <td>0.8335</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: successful sign-in after &gt;= 5 consecutive failures | IsolationForest score=0.7585 (&gt;= 0.6876) | Context: 8 failures (usual median 0); 1 successes; 1 sources (usual median 1); 1 countries (usual median 1); 9 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>8</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user031@example.test</td>
+        <td>2026-12-01 03:20:00+00:00</td>
+        <td>0.8335</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: successful sign-in after &gt;= 5 consecutive failures | IsolationForest score=0.7585 (&gt;= 0.6876) | Context: 8 failures (usual median 0); 1 successes; 1 sources (usual median 1); 1 countries (usual median 1); 9 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>9</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user011@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.8268</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: multiple/new countries (DE,JP) with successful sign-in | IsolationForest score=0.8018 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>10</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user013@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.8268</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: multiple/new countries (DE,JO) with successful sign-in | IsolationForest score=0.8018 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>11</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user003@example.test</td>
+        <td>2026-11-23 16:00:00+00:00</td>
+        <td>0.8199</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: multiple/new countries (JP,US) with successful sign-in | IsolationForest score=0.7949 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>12</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user014@example.test</td>
+        <td>2026-11-26 16:00:00+00:00</td>
+        <td>0.8199</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: multiple/new countries (JP,US) with successful sign-in | IsolationForest score=0.7949 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>13</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user025@example.test</td>
+        <td>2026-11-29 16:00:00+00:00</td>
+        <td>0.8199</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: multiple/new countries (JP,US) with successful sign-in | IsolationForest score=0.7949 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>14</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user020@example.test</td>
+        <td>2026-11-27 11:00:00+00:00</td>
+        <td>0.7527</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 20 failures across accounts (&gt;= 15) | IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>15</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user025@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.7527</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 25 failures across accounts (&gt;= 15) | IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>16</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user027@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.7527</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 27 failures across accounts (&gt;= 15) | IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>17</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user017@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.7527</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 17 failures across accounts (&gt;= 15) | IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>18</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user015@example.test</td>
+        <td>2026-11-27 11:00:00+00:00</td>
+        <td>0.7006</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 15 failures across accounts (&gt;= 15) | IsolationForest score=0.7256 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>19</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user016@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 16 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>20</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user017@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 17 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>21</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user018@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 18 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>22</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user019@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 19 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>23</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user020@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 20 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>24</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user021@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 21 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>25</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user022@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 22 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>26</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user023@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 23 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>27</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user025@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 25 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>28</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user026@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 26 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>29</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user028@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 28 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>30</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user029@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 29 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>31</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user031@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 31 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>32</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user032@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 32 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>33</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user034@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 34 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>34</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user035@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.6868</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 35 failures across accounts (&gt;= 15) | IsolationForest score=0.7118 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>35</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user022@example.test</td>
+        <td>2026-11-27 11:00:00+00:00</td>
+        <td>0.6738</td>
+        <td>True</td>
+        <td>True</td>
+        <td>Rule: source IP triggered 22 failures across accounts (&gt;= 15) | IsolationForest score=0.6988 (&gt;= 0.6876) | Context: 2 failures (usual median 0); 0 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>36</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user015@example.test</td>
+        <td>2026-11-22 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 15 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>37</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user024@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 24 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>38</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user027@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 27 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>39</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user016@example.test</td>
+        <td>2026-11-27 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 16 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>40</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user017@example.test</td>
+        <td>2026-11-27 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 17 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>41</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user018@example.test</td>
+        <td>2026-11-27 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 18 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>42</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user019@example.test</td>
+        <td>2026-11-27 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 19 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>43</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user021@example.test</td>
+        <td>2026-11-27 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 21 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>44</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user023@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 23 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>45</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user024@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 24 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>46</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user026@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 26 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>47</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user028@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 28 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>48</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user029@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 29 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>49</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user030@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 30 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>50</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user031@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 31 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>51</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user032@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 32 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>52</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user033@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 33 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>53</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user034@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 34 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>54</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user035@example.test</td>
+        <td>2026-11-27 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 35 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>55</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user015@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 15 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>56</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user016@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 16 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>57</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user018@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 18 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>58</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user019@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 19 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>59</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user020@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 20 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>60</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user021@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 21 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>61</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user022@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 22 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>62</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user023@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 23 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>63</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user024@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 24 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>64</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user025@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 25 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>65</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user026@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 26 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>66</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user027@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 27 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>67</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user028@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 28 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>68</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user029@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 29 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>69</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user030@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 30 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>70</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user031@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 31 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>71</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user032@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 32 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>72</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user033@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 33 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>73</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user034@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 34 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>74</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user035@example.test</td>
+        <td>2026-11-30 11:10:00+00:00</td>
+        <td>0.5089</td>
+        <td>True</td>
+        <td>False</td>
+        <td>Rule: source IP triggered 35 failures across accounts (&gt;= 15) | Context: 1 failures (usual median 0); 0 successes; 1 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>75</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user006@example.test</td>
+        <td>2026-11-22 11:10:00+00:00</td>
+        <td>0.4277</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>76</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user036@example.test</td>
+        <td>2026-11-24 10:30:00+00:00</td>
+        <td>0.4277</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>77</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user007@example.test</td>
+        <td>2026-11-27 11:00:00+00:00</td>
+        <td>0.4277</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>78</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user002@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.4277</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>79</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user011@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.4277</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>80</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user013@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.4277</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>81</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user014@example.test</td>
+        <td>2026-11-30 11:00:00+00:00</td>
+        <td>0.4277</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7777 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>82</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user006@example.test</td>
+        <td>2026-11-18 14:20:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>83</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user003@example.test</td>
+        <td>2026-11-22 07:10:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>84</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user012@example.test</td>
+        <td>2026-11-22 13:10:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>85</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user024@example.test</td>
+        <td>2026-11-22 13:10:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>86</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user036@example.test</td>
+        <td>2026-11-22 13:50:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>87</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user048@example.test</td>
+        <td>2026-11-23 15:30:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>88</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user030@example.test</td>
+        <td>2026-11-28 13:00:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>89</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user021@example.test</td>
+        <td>2026-11-29 08:10:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>90</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user009@example.test</td>
+        <td>2026-11-29 15:10:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>91</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user003@example.test</td>
+        <td>2026-11-30 11:20:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>92</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user024@example.test</td>
+        <td>2026-11-30 17:40:00+00:00</td>
+        <td>0.4069</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7569 (&gt;= 0.6876) | Context: 0 failures (usual median 0); 2 successes; 2 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>93</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user027@example.test</td>
+        <td>2026-11-21 17:20:00+00:00</td>
+        <td>0.3895</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7395 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 1 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>94</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user012@example.test</td>
+        <td>2026-11-23 11:00:00+00:00</td>
+        <td>0.3895</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7395 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 1 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>95</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user012@example.test</td>
+        <td>2026-11-28 17:50:00+00:00</td>
+        <td>0.3895</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7395 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 1 sources (usual median 1); 2 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>96</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user031@example.test</td>
+        <td>2026-11-18 08:50:00+00:00</td>
+        <td>0.3756</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7256 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>97</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user005@example.test</td>
+        <td>2026-11-18 14:30:00+00:00</td>
+        <td>0.3756</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7256 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>98</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user044@example.test</td>
+        <td>2026-11-18 16:30:00+00:00</td>
+        <td>0.3756</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7256 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>99</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user008@example.test</td>
+        <td>2026-11-19 07:40:00+00:00</td>
+        <td>0.3756</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7256 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+      <tr>
+        <td>100</td>
+        <td><span class="badge">needs review</span></td>
+        <td>user032@example.test</td>
+        <td>2026-11-22 11:50:00+00:00</td>
+        <td>0.3756</td>
+        <td>False</td>
+        <td>True</td>
+        <td>IsolationForest score=0.7256 (&gt;= 0.6876) | Context: 1 failures (usual median 0); 1 successes; 2 sources (usual median 1); 1 countries (usual median 1); 0 off-hours events (usual median 0)</td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  <h2>Detector Evaluation Summary (Test Split)</h2>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>Detector</th>
+        <th>Precision</th>
+        <th>Recall</th>
+        <th>F1</th>
+        <th>Confusion Matrix [TN, FP] / [FN, TP]</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      
+      
+      <tr>
+        <td>rule_baseline_test</td>
+        <td>1.0</td>
+        <td>0.6316</td>
+        <td>0.7742</td>
+        <td>[[1254, 0], [14, 24]]</td>
+      </tr>
+      
+      
+      
+      <tr>
+        <td>isolation_forest_test</td>
+        <td>0.25</td>
+        <td>0.2105</td>
+        <td>0.2286</td>
+        <td>[[1230, 24], [30, 8]]</td>
+      </tr>
+      
+      
+    </tbody>
+  </table>
+  
+
+  <h2>Parser Errors (Malformed / Duplicate Rows)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Line</th>
+        <th>Reason</th>
+        <th>Sample</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr><td colspan="3">No malformed rows encountered.</td></tr>
+      
+    </tbody>
+  </table>
+</body>
+</html>
